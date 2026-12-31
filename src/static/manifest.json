@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "WorkdayAutoFill",
+  "description": "Autofill Workday and Greenhouse job applications. Your answers stay in your browser.",
+  "version": "3.0.0",
+  "action": {
+    "default_icon": "logo.png",
+    "default_title": "WorkdayAutoFill",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "contentScript.js"
+      ],
+      "matches": [
+        "https://*.myworkdayjobs.com/*",
+        "https://*.myworkdaysite.com/*",
+        "https://*.greenhouse.io/*"
+      ],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js"
+      ],
+      "matches": [
+        "https://*.myworkdayjobs.com/*",
+        "https://*.myworkdaysite.com/*",
+        "https://*.greenhouse.io/*"
+      ],
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
