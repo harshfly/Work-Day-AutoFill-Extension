@@ -7,7 +7,7 @@ Based on [job_app_filler](https://github.com/berellevy/job_app_filler) by Berel 
 ## Setup
 
 ```bash
-npm ci
+npm install
 npm test
 npm run build
 ```
